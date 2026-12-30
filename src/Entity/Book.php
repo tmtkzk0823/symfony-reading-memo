@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\BookRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
@@ -18,6 +20,17 @@ class Book
 
     #[ORM\Column(length: 255)]
     private ?string $author = null;
+
+    /**
+     * @var Collection<int, Memo>
+     */
+    #[ORM\OneToMany(targetEntity: Memo::class, mappedBy: 'book', orphanRemoval: true)]
+    private Collection $memos;
+
+    public function __construct()
+    {
+        $this->memos = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -44,6 +57,36 @@ class Book
     public function setAuthor(string $author): static
     {
         $this->author = $author;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Memo>
+     */
+    public function getMemos(): Collection
+    {
+        return $this->memos;
+    }
+
+    public function addMemo(Memo $memo): static
+    {
+        if (!$this->memos->contains($memo)) {
+            $this->memos->add($memo);
+            $memo->setBook($this);
+        }
+
+        return $this;
+    }
+
+    public function removeMemo(Memo $memo): static
+    {
+        if ($this->memos->removeElement($memo)) {
+            // set the owning side to null (unless already changed)
+            if ($memo->getBook() === $this) {
+                $memo->setBook(null);
+            }
+        }
 
         return $this;
     }
