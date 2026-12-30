@@ -15,11 +15,13 @@ class BookFixtures extends Fixture
         $faker = Factory::create('ja_JP');
 
         for ($i = 0; $i < 4; $i++) {
-             $book = new Book();
-             $book->setTitle($faker->realText(20));
-             $book->setAuthor($faker->name());
-             $manager->persist($book);
-         }
+            $book = new Book();
+            $book->setTitle($faker->realText(20));
+            $book->setAuthor($faker->name());
+           $manager->persist($book);
+
+           $this->addReference('book_'.$i, $book);
+        }
          $manager->flush();
     }
 }
