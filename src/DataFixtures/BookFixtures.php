@@ -5,7 +5,6 @@ namespace App\DataFixtures;
 use App\Entity\Book;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
-
 use Faker\Factory;
 
 class BookFixtures extends Fixture
@@ -14,14 +13,14 @@ class BookFixtures extends Fixture
     {
         $faker = Factory::create('ja_JP');
 
-        for ($i = 0; $i < 4; $i++) {
+        for ($i = 0; $i < 4; ++$i) {
             $book = new Book();
             $book->setTitle($faker->realText(20));
             $book->setAuthor($faker->name());
-           $manager->persist($book);
+            $manager->persist($book);
 
-           $this->addReference('book_'.$i, $book);
+            $this->addReference('book_'.$i, $book);
         }
-         $manager->flush();
+        $manager->flush();
     }
 }
