@@ -2,8 +2,8 @@
 
 namespace App\Tests\Entity;
 
-use PHPUnit\Framework\TestCase;
 use App\Entity\Book;
+use PHPUnit\Framework\TestCase;
 
 class BookTest extends TestCase
 {

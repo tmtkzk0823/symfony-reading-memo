@@ -91,9 +91,8 @@ class Book
         return $this;
     }
 
-
     public function getDisplayName(): string
     {
-      return $this->title.'（'.$this->author.'）';
+        return $this->title.'（'.$this->author.'）';
     }
 }

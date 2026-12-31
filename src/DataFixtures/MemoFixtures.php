@@ -5,10 +5,9 @@ namespace App\DataFixtures;
 use App\Entity\Book;
 use App\Entity\Memo;
 use Doctrine\Bundle\FixturesBundle\Fixture;
-use Doctrine\Persistence\ObjectManager;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
+use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
-
 
 class MemoFixtures extends Fixture implements DependentFixtureInterface
 {
@@ -16,10 +15,10 @@ class MemoFixtures extends Fixture implements DependentFixtureInterface
     {
         $faker = Factory::create('ja_JP');
 
-        for ($i = 0; $i < 4; $i++) {
+        for ($i = 0; $i < 4; ++$i) {
             $book = $this->getReference('book_'.$i, Book::class);
 
-            for ($j = 0; $j < 3; $j++) {
+            for ($j = 0; $j < 3; ++$j) {
                 $memo = new Memo();
                 $memo->setContent($faker->realText(100));
                 $memo->setCreatedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeThisYear()));
@@ -30,8 +29,9 @@ class MemoFixtures extends Fixture implements DependentFixtureInterface
 
         $manager->flush();
     }
-        public function getDependencies(): array
-            {
-                return [BookFixtures::class];
-            }
+
+    public function getDependencies(): array
+    {
+        return [BookFixtures::class];
+    }
 }
