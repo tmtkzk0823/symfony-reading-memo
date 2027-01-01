@@ -1,0 +1,14 @@
+#!/bin/sh
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.php')
+[ -z "$files" ] && exit 0
+
+if ! docker compose exec -T php true >/dev/null 2>&1; then
+    echo "pre-commit: php コンテナが起動していません。docker compose up -d で起動してから、もう一度コミットしてください。" >&2
+    exit 1
+fi
+
+# Without intersection, the paths given here override the Finder, and excluded files such as config/bundles.php are fixed too.
+docker compose exec -T php vendor/bin/php-cs-fixer fix --path-mode=intersection -- $files || exit 1
+
+git add -- $files
