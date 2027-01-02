@@ -8,7 +8,8 @@ if ! docker compose exec -T php true >/dev/null 2>&1; then
     exit 1
 fi
 
+# PHP-CS-Fixer v3 requires --config when more than one path is given.
 # Without intersection, the paths given here override the Finder, and excluded files such as config/bundles.php are fixed too.
-docker compose exec -T php vendor/bin/php-cs-fixer fix --path-mode=intersection -- $files || exit 1
+docker compose exec -T php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --path-mode=intersection -- $files || exit 1
 
 git add -- $files
